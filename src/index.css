@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+@theme {
+  --font-russo: "Russo One", "Oswald", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Oswald", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+
+  --color-ccl-black: #050505;
+  --color-ccl-surface: #0e0e11;
+  --color-ccl-orange: #ff4e1f;
+  --color-ccl-crimson: #ff0f4f;
+  --color-ccl-navy: #002d4c;
+  --color-ccl-cream: #f3e7d8;
+}
+
+@layer base {
+  html {
+    background-color: #000000;
+    color: #f4f1ec;
+    font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+    scroll-snap-type: y mandatory;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes slow-pan {
+  0% {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.08) translate3d(-1%, -0.5%, 0);
+  }
+  100% {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes slide-fade {
+  from {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-slow-pan {
+  animation: slow-pan 18s ease-in-out infinite;
+}
+
+.animate-slide-fade {
+  animation: slide-fade 0.4s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-snap-type: none;
+    scroll-behavior: auto;
+  }
+
+  .animate-slow-pan,
+  .animate-slide-fade {
+    animation: none;
+  }
+}

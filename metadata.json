@@ -1,0 +1,8 @@
+{
+  "name": "Cartel Culture Lab",
+  "description": "Medios alternativos, contenidos y experiencias de alto impacto para sintonizarse con las nuevas ciudadanías.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
